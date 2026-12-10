@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AUVRIUN V5.2.43-auv3 | Gestão de Custos</title>
-    <link rel="manifest" href="./manifest.json?v=5.2.43-auv3">
+    <title>AUVRIUN V5.2.43-auv4 | Gestão de Custos</title>
+    <link rel="manifest" href="./manifest.json?v=5.2.43-auv4">
     <meta name="theme-color" content="#000000">
     <meta name="background-color" content="#000000">
     <meta name="mobile-web-app-capable" content="yes">
@@ -39,6 +39,14 @@
         .rf-custo-evol-table .rf-custo-evol-current { background:rgba(27,124,255,.11); font-weight:800; color:#67adff; }
         body.light-mode .rf-custo-evol-table th:first-child,body.light-mode .rf-custo-evol-table td:first-child { background:#f8fafc; color:#172033; }
         body.light-mode .rf-custo-evol-table .rf-custo-evol-current { color:#164ea6; }
+        .rf-custo-evol-value { display:block; }
+        .rf-custo-evol-delta { display:flex; justify-content:flex-end; align-items:center; gap:3px; margin-top:2px; font-size:11px; font-weight:700; line-height:1.2; font-variant-numeric:tabular-nums; }
+        .rf-custo-evol-delta.up { color:#4ade80; }
+        .rf-custo-evol-delta.down { color:#f87171; }
+        .rf-custo-evol-delta.flat { color:#9caac2; }
+        body.light-mode .rf-custo-evol-delta.up { color:#15803d; }
+        body.light-mode .rf-custo-evol-delta.down { color:#b91c1c; }
+        body.light-mode .rf-custo-evol-delta.flat { color:#64748b; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; background: #080e1d; color: #f6f8ff; }
         input[type="text"], input[type="email"] { text-transform: uppercase; }
         @keyframes pulse-fast { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
@@ -2190,7 +2198,7 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
     <header id="app-header" class="border-b border-brand-border bg-[#080e1d]/95 px-4 md:px-6 py-3 flex flex-wrap justify-between items-center sticky top-0 z-50 gap-2">
         <div class="flex items-center gap-2 md:gap-3">
             <img src="../APLICACAO%20FUNDO%20ESCURO.png" alt="AUVRIUN" id="app-logo-header" class="h-6 md:h-8 w-auto">
-            <span class="text-[10px] bg-brand-border text-brand-muted border border-brand-border px-1.5 py-0.5 rounded font-mono font-bold">V5.2.43-auv3</span>
+            <span class="text-[10px] bg-brand-border text-brand-muted border border-brand-border px-1.5 py-0.5 rounded font-mono font-bold">V5.2.43-auv4</span>
             <span id="role-badge" class="hidden text-[10px] md:text-xs bg-brand-primary/10 text-brand-primary border border-brand-primary/30 px-2 py-0.5 md:py-1 rounded-full font-bold uppercase"></span>
         </div>
 
@@ -2225,7 +2233,7 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
         <div class="bg-brand-card p-6 md:p-8 rounded-2xl border border-brand-border w-full max-w-md space-y-6 shadow-2xl">
             <div class="text-center space-y-2">
                 <img src="../APLICACAO%20FUNDO%20ESCURO.png" alt="AUVRIUN" id="app-logo-login" class="h-10 w-auto mx-auto mb-2">
-                <span class="text-[11px] bg-brand-border text-brand-muted px-2 py-0.5 rounded font-mono font-bold">PORTAL CLIENTE V5.2.43-auv3</span>
+                <span class="text-[11px] bg-brand-border text-brand-muted px-2 py-0.5 rounded font-mono font-bold">PORTAL CLIENTE V5.2.43-auv4</span>
                 <h1 class="text-xl md:text-2xl font-bold text-white pt-2">Painel de Acesso</h1>
                 <p class="text-brand-muted text-xs md:text-sm">Insira suas credenciais cadastradas</p>
             </div>
@@ -3013,7 +3021,7 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
             <div id="rf-custo-hora-evolucao" class="bg-brand-card p-5 md:p-6 rounded-xl border border-brand-border space-y-3">
                 <div class="border-b border-brand-border/50 pb-2">
                     <h3 class="text-base font-bold text-white">Evolução do Custo-Hora por Centro de Custo</h3>
-                    <p class="text-xs text-brand-muted mt-1">Centros produtivos diretos · valores em R$/h · período selecionado em destaque.</p>
+                    <p class="text-xs text-brand-muted mt-1">Centros produtivos diretos · valores em R$/h · variação em relação ao período imediatamente anterior.</p>
                 </div>
                 <div id="rf-custo-hora-evolucao-nota" class="hidden text-xs text-brand-muted"></div>
                 <div class="overflow-x-auto rf-results-table-wrap">
@@ -3319,7 +3327,7 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
         </div>
     </div>
 
-    <script src="./api-config.js?v=5.2.43-auv3"></script>
+    <script src="./api-config.js?v=5.2.43-auv4"></script>
     <script>
         const API_URL = window.RF_API_URL || "https://api-nao-configurada.invalid/";
         let auvriunAPIReady = false;
@@ -6235,7 +6243,7 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', async () => {
                 try {
-                    const reg = await navigator.serviceWorker.register('./sw.js?v=5.2.43-auv3', { scope: './' });
+                    const reg = await navigator.serviceWorker.register('./sw.js?v=5.2.43-auv4', { scope: './' });
                     await reg.update();
                     console.info('Service Worker AUVRIUN ativo:', reg.scope);
                 } catch (err) {
@@ -9341,11 +9349,20 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
             });
             return {colunas,linhas:[...porId.values()].sort((a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR')),incompleto:colunas.length>1&&!Array.isArray(ccHistorico),simulado:!!rfEstudoAtivo};
         }
+        function rfCustoEvolVariacao(linha, colunas, indice) {
+            if(indice<=0 || indice>=colunas.length)return null;
+            const atual=linha.valores[colunas[indice].id], anterior=linha.valores[colunas[indice-1].id];
+            if(!Number.isFinite(atual)||!Number.isFinite(anterior)||anterior===0)return null;
+            const pct=Math.round((atual-anterior)/Math.abs(anterior)*10000)/100;
+            if(!Number.isFinite(pct))return null;
+            const tipo=pct>0?'up':pct<0?'down':'flat';
+            return {tipo, pct, texto:(pct>0?'+':'')+pct.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%', anterior:colunas[indice-1].nome};
+        }
         function rfRenderEvolucaoCustoHora(evo) {
             const head=document.getElementById('rf-custo-hora-evolucao-head'),body=document.getElementById('rf-custo-hora-evolucao-body'),note=document.getElementById('rf-custo-hora-evolucao-nota');
             if(!head||!body)return;
             head.innerHTML='<tr><th class="p-3">Centro de Custo</th>'+evo.colunas.map(c=>`<th class="p-3 text-right ${c.atual?'rf-custo-evol-current':''}">${rfHtmlEscape(c.nome)}${c.atual&&evo.simulado?' (simulado)':''}</th>`).join('')+'</tr>';
-            body.innerHTML=evo.linhas.length?evo.linhas.map(l=>`<tr><td class="p-3 text-white font-bold">${rfHtmlEscape(l.nome)}</td>`+evo.colunas.map(c=>{const v=l.valores[c.id];return `<td class="p-3 text-right tabular-nums ${c.atual?'rf-custo-evol-current':''}">${v==null?'—':formatarMoedaBR(v)}</td>`;}).join('')+'</tr>').join(''):`<tr><td colspan="${evo.colunas.length+1}" class="p-4 text-center">Nenhum centro produtivo direto.</td></tr>`;
+            body.innerHTML=evo.linhas.length?evo.linhas.map(l=>`<tr><td class="p-3 text-white font-bold">${rfHtmlEscape(l.nome)}</td>`+evo.colunas.map((c,i)=>{const v=l.valores[c.id], d=rfCustoEvolVariacao(l,evo.colunas,i);const delta=d?`<span class="rf-custo-evol-delta ${d.tipo}" title="Variação em relação a ${rfHtmlEscape(d.anterior)}"><span aria-hidden="true">${d.tipo==='up'?'↑':d.tipo==='down'?'↓':'–'}</span><span>${d.texto}</span></span>`:'';return `<td class="p-3 text-right tabular-nums ${c.atual?'rf-custo-evol-current':''}"><span class="rf-custo-evol-value">${v==null?'—':formatarMoedaBR(v)}</span>${delta}</td>`;}).join('')+'</tr>').join(''):`<tr><td colspan="${evo.colunas.length+1}" class="p-4 text-center">Nenhum centro produtivo direto.</td></tr>`;
             if(note){note.classList.toggle('hidden',!evo.incompleto&&!evo.simulado);note.textContent=evo.incompleto?'Histórico ainda indisponível. Os demais períodos serão preenchidos após a atualização.':evo.simulado?'Somente o período selecionado reflete a simulação.':'';}
         }
 
@@ -10766,6 +10783,10 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
                     for(let ini=0;ini<Math.max(1,cols.length);ini+=porBloco) {
                         const bloco=cols.slice(ini,ini+porBloco);
                         y=section('EVOLUÇÃO DO CUSTO-HORA POR CENTRO DE CUSTO (R$/h)'+(cols.length>porBloco?` ${Math.floor(ini/porBloco)+1}/${Math.ceil(cols.length/porBloco)}`:''),y,35);
+                        if(ini===0){
+                            doc.setFont('helvetica','normal');doc.setTextColor(...gray);doc.setFontSize(7);
+                            doc.text('Variação percentual em relação ao período imediatamente anterior.',mx,y);y+=5;
+                        }
                         if(ini===0 && (evCH.incompleto||evCH.simulado)){
                             doc.setFont('helvetica','normal');doc.setTextColor(...gray);doc.setFontSize(7);
                             doc.text(evCH.incompleto?'Histórico indisponível para os demais períodos.': 'Somente o período selecionado reflete a simulação.',mx,y);y+=5;
@@ -10777,7 +10798,27 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
                             head:[['Centro de Custo',...bloco.map(c=>c.nome+(c.atual?(evCH.simulado?' (Simulado)':' (Atual)'):''))]],
                             body:evCH.linhas.length?evCH.linhas.map(l=>[l.nome,...bloco.map(c=>l.valores[c.id]==null?'—':money(l.valores[c.id]))]):[['Nenhum centro produtivo direto.',...bloco.map(()=> '—')]],
                             theme:'grid',styles:{fontSize:6.4,cellPadding:1.7,overflow:'linebreak',valign:'middle'},headStyles:{fillColor:dark,textColor:[255,255,255]},columnStyles:estilos,
-                            didParseCell:d=>{if(d.column.index>0&&bloco[d.column.index-1]?.atual){if(d.section==='head'){d.cell.styles.fillColor=blue;}else{d.cell.styles.fillColor=[232,241,255];d.cell.styles.textColor=blue;}}}
+                            didParseCell:d=>{
+                                if(d.column.index<=0)return;
+                                if(bloco[d.column.index-1]?.atual){if(d.section==='head'){d.cell.styles.fillColor=blue;}else{d.cell.styles.fillColor=[232,241,255];d.cell.styles.textColor=blue;}}
+                                if(d.section==='body'&&evCH.linhas[d.row.index]){
+                                    const delta=rfCustoEvolVariacao(evCH.linhas[d.row.index],cols,ini+d.column.index-1);
+                                    if(delta){d.cell.styles.valign='top';d.cell.styles.cellPadding={top:1.7,right:1.7,bottom:5.2,left:1.7};}
+                                }
+                            },
+                            didDrawCell:d=>{
+                                if(d.section!=='body'||d.column.index<=0||!evCH.linhas[d.row.index])return;
+                                const delta=rfCustoEvolVariacao(evCH.linhas[d.row.index],cols,ini+d.column.index-1);
+                                if(!delta)return;
+                                const cor=delta.tipo==='up'?[21,128,61]:delta.tipo==='down'?[185,28,28]:[100,116,139];
+                                const right=d.cell.x+d.cell.width-1.7, baseline=d.cell.y+d.cell.height-1.7;
+                                doc.setFont('helvetica','bold');doc.setFontSize(6);doc.setTextColor(...cor);doc.setFillColor(...cor);doc.setDrawColor(...cor);
+                                doc.text(delta.texto,right,baseline,{align:'right'});
+                                const x=right-doc.getTextWidth(delta.texto)-2, top=baseline-1.8, bottom=baseline;
+                                if(delta.tipo==='up')doc.triangle(x,top,x-.8,bottom,x+.8,bottom,'F');
+                                else if(delta.tipo==='down')doc.triangle(x-.8,top,x+.8,top,x,bottom,'F');
+                                else {doc.setLineWidth(.2);doc.line(x-.7,baseline-.8,x+.7,baseline-.8);}
+                            }
                         }); y=doc.lastAutoTable.finalY+7;
                     }
                 }

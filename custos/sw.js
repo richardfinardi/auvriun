@@ -1,6 +1,6 @@
-const CACHE='auvriun-custos-v5.2.43-auv3';
+const CACHE='auvriun-custos-v5.2.43-auv4';
 const SCOPE=new URL('./',self.location.href);
-const localFiles=['./','./index.html','./api-config.js','./api-config.js?v=5.2.43-auv3','./manifest.json','./manifest.json?v=5.2.43-auv3','./icon.svg','../APLICACAO%20FUNDO%20ESCURO.png','../APLICACAO%20FUNDO%20CLARO.png','../minimalista%20fudo%20escuro.png'];
+const localFiles=['./','./index.html','./api-config.js','./api-config.js?v=5.2.43-auv4','./manifest.json','./manifest.json?v=5.2.43-auv4','./icon.svg','../APLICACAO%20FUNDO%20ESCURO.png','../APLICACAO%20FUNDO%20CLARO.png','../minimalista%20fudo%20escuro.png'];
 const externalFiles=['https://cdn.tailwindcss.com','https://cdn.jsdelivr.net/npm/chart.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js','https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap'];
 const allowed=new Set(['https://cdn.tailwindcss.com','https://cdn.jsdelivr.net','https://fonts.googleapis.com','https://fonts.gstatic.com']);
 const canStore=r=>r && (r.ok||r.type==='opaque');
