@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AUVRIUN V5.2.43-auv2 | Gestão de Custos</title>
-    <link rel="manifest" href="./manifest.json?v=5.2.43-auv2">
+    <title>AUVRIUN V5.2.43-auv3 | Gestão de Custos</title>
+    <link rel="manifest" href="./manifest.json?v=5.2.43-auv3">
     <meta name="theme-color" content="#000000">
     <meta name="background-color" content="#000000">
     <meta name="mobile-web-app-capable" content="yes">
@@ -33,6 +33,12 @@
       }
     </script>
     <style>
+        .rf-custo-evol-table { border-collapse:separate; border-spacing:0; }
+        .rf-custo-evol-table th, .rf-custo-evol-table td { min-width:120px; white-space:nowrap; border-right:1px solid rgba(125,145,180,.12); }
+        .rf-custo-evol-table th:first-child,.rf-custo-evol-table td:first-child { position:sticky; left:0; z-index:2; min-width:170px; background:#111b30; border-right:1px solid #24334e; }
+        .rf-custo-evol-table .rf-custo-evol-current { background:rgba(27,124,255,.11); font-weight:800; color:#67adff; }
+        body.light-mode .rf-custo-evol-table th:first-child,body.light-mode .rf-custo-evol-table td:first-child { background:#f8fafc; color:#172033; }
+        body.light-mode .rf-custo-evol-table .rf-custo-evol-current { color:#164ea6; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; background: #080e1d; color: #f6f8ff; }
         input[type="text"], input[type="email"] { text-transform: uppercase; }
         @keyframes pulse-fast { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
@@ -2184,7 +2190,7 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
     <header id="app-header" class="border-b border-brand-border bg-[#080e1d]/95 px-4 md:px-6 py-3 flex flex-wrap justify-between items-center sticky top-0 z-50 gap-2">
         <div class="flex items-center gap-2 md:gap-3">
             <img src="../APLICACAO%20FUNDO%20ESCURO.png" alt="AUVRIUN" id="app-logo-header" class="h-6 md:h-8 w-auto">
-            <span class="text-[10px] bg-brand-border text-brand-muted border border-brand-border px-1.5 py-0.5 rounded font-mono font-bold">V5.2.43-auv2</span>
+            <span class="text-[10px] bg-brand-border text-brand-muted border border-brand-border px-1.5 py-0.5 rounded font-mono font-bold">V5.2.43-auv3</span>
             <span id="role-badge" class="hidden text-[10px] md:text-xs bg-brand-primary/10 text-brand-primary border border-brand-primary/30 px-2 py-0.5 md:py-1 rounded-full font-bold uppercase"></span>
         </div>
 
@@ -2219,7 +2225,7 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
         <div class="bg-brand-card p-6 md:p-8 rounded-2xl border border-brand-border w-full max-w-md space-y-6 shadow-2xl">
             <div class="text-center space-y-2">
                 <img src="../APLICACAO%20FUNDO%20ESCURO.png" alt="AUVRIUN" id="app-logo-login" class="h-10 w-auto mx-auto mb-2">
-                <span class="text-[11px] bg-brand-border text-brand-muted px-2 py-0.5 rounded font-mono font-bold">PORTAL CLIENTE V5.2.43-auv2</span>
+                <span class="text-[11px] bg-brand-border text-brand-muted px-2 py-0.5 rounded font-mono font-bold">PORTAL CLIENTE V5.2.43-auv3</span>
                 <h1 class="text-xl md:text-2xl font-bold text-white pt-2">Painel de Acesso</h1>
                 <p class="text-brand-muted text-xs md:text-sm">Insira suas credenciais cadastradas</p>
             </div>
@@ -3004,6 +3010,19 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
                 </div>
             </div>
 
+            <div id="rf-custo-hora-evolucao" class="bg-brand-card p-5 md:p-6 rounded-xl border border-brand-border space-y-3">
+                <div class="border-b border-brand-border/50 pb-2">
+                    <h3 class="text-base font-bold text-white">Evolução do Custo-Hora por Centro de Custo</h3>
+                    <p class="text-xs text-brand-muted mt-1">Centros produtivos diretos · valores em R$/h · período selecionado em destaque.</p>
+                </div>
+                <div id="rf-custo-hora-evolucao-nota" class="hidden text-xs text-brand-muted"></div>
+                <div class="overflow-x-auto rf-results-table-wrap">
+                    <table class="w-full text-left text-xs md:text-sm text-brand-muted rf-custo-evol-table">
+                        <thead id="rf-custo-hora-evolucao-head" class="bg-[#080e1d] text-[10px] md:text-xs uppercase text-white border-b border-brand-border"></thead>
+                        <tbody id="rf-custo-hora-evolucao-body" class="divide-y divide-brand-border/50"><tr><td class="p-4 text-center">Carregando evolução...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
             <div class="bg-brand-card p-5 md:p-6 rounded-xl border border-brand-border space-y-4">
                 <div class="border-b border-brand-border/50 pb-2">
                     <h3 class="text-base font-bold text-white">Ranking Geral de Impacto dos Setores</h3>
@@ -3300,33 +3319,33 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
         </div>
     </div>
 
-    <script src="./api-config.js?v=5.2.43-auv2"></script>
+    <script src="./api-config.js?v=5.2.43-auv3"></script>
     <script>
         const API_URL = window.RF_API_URL || "https://api-nao-configurada.invalid/";
         let auvriunAPIReady = false;
-        window.addEventListener('DOMContentLoaded', async () => {
-            const card = document.getElementById('login-screen')?.firstElementChild;
-            const login = document.getElementById('btn-login'), demo = document.getElementById('btn-demo');
-            const note = document.createElement('p');
-            note.className = 'text-xs leading-relaxed text-brand-muted border border-brand-border rounded-lg p-3';
-            note.textContent = 'Verificando a conexão exclusiva AUVRIUN...';
-            if(card)card.prepend(note);
-            if(window.AUVRIUN_DEMO_ONLY && login){login.disabled=true;login.classList.add('opacity-50','cursor-not-allowed');login.title='Cadastro de usuários ainda não habilitado neste ambiente de demonstração.';}
-            if(demo){demo.disabled=true;demo.classList.add('opacity-50','cursor-not-allowed');}
-            try {
-                if(!window.RF_API_URL)throw new Error('API não configurada');
-                const u = new URL(window.RF_API_URL);
-                u.searchParams.set('action','HEALTH');
-                const resp = await fetch(u.toString(),{cache:'no-store',signal:AbortSignal.timeout(18000)});
-                const status = await resp.json();
-                if(!resp.ok || status.status!=='success' || status.service!=='AUVRIUN_CUSTOS' || status.demoOnly!==true)throw new Error('Identidade da API não confirmada');
-                auvriunAPIReady=true;
-                note.textContent='Demonstração AUVRIUN • banco exclusivo e independente.';
-                if(demo){demo.disabled=false;demo.classList.remove('opacity-50','cursor-not-allowed');}
-            }catch(err){
-                note.className='text-xs leading-relaxed text-amber-300 border border-amber-800 rounded-lg p-3';
-                note.textContent='API exclusiva AUVRIUN indisponível. A autorização do novo Apps Script pode estar pendente. Atualize esta página após autorizar. O banco da Consultoria não será utilizado.';
-            }
+        let auvriunHealthPromise = null;
+        function auvriunValidarAPI() {
+            if (auvriunHealthPromise) return auvriunHealthPromise;
+            auvriunHealthPromise = (async () => {
+                try {
+                    if(!window.RF_API_URL)throw new Error('API não configurada');
+                    const u = new URL(window.RF_API_URL);
+                    u.searchParams.set('action','HEALTH');
+                    const resp = await fetch(u.toString(),{cache:'no-store',signal:AbortSignal.timeout(18000)});
+                    const status = await resp.json();
+                    if(!resp.ok || status.status!=='success' || status.service!=='AUVRIUN_CUSTOS' || status.demoOnly!==true)throw new Error('Identidade da API não confirmada');
+                    auvriunAPIReady=true;
+                    return true;
+                }catch(err){ auvriunAPIReady=false; console.warn('Conexão indisponível:',err); return false; }
+                finally { auvriunHealthPromise=null; }
+            })();
+            return auvriunHealthPromise;
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            const login = document.getElementById('btn-login');
+            if(window.AUVRIUN_DEMO_ONLY && login){login.disabled=true;login.classList.add('opacity-50','cursor-not-allowed');login.title='Acesso por credenciais ainda não habilitado.';}
+            // Nenhuma mensagem técnica na tela de login. Verifica a API sem travar a interface.
+            auvriunValidarAPI();
         });
 
         function v49ResponseJSON(response, context) {
@@ -4190,6 +4209,31 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
             }
         }
 
+        let rfPrecarregarPeriodosPromise = null;
+        function rfPrecarregarPeriodos() {
+            if (rfPrecarregarPeriodosPromise || !usuarioLogado || !auvriunAPIReady || !navigator.onLine) return;
+            const clienteId = String(usuarioLogado.TCLIENTE_ID);
+            const periods = listaPeriodos.map(p=>String(p.TPERIODO_ID)).filter(id=>id!==String(periodoAtivoObj?.TPERIODO_ID));
+            rfPrecarregarPeriodosPromise = (async()=>{
+                const worker=async()=>{
+                    while(periods.length && String(usuarioLogado?.TCLIENTE_ID)===clienteId){
+                        const id=periods.shift(), key=rfCacheChave('bundle',clienteId,id);
+                        try {
+                            const old=await rfCacheGet(key);
+                            if(old?.data && Date.now()-old.savedAt<300000)continue;
+                            const started=Date.now();
+                            const res=await fetch(`${API_URL}?action=PERIODO_BUNDLE&clienteId=${encodeURIComponent(clienteId)}&periodoId=${encodeURIComponent(id)}`,{cache:'no-store',signal:AbortSignal.timeout(25000)});
+                            const bundle=await v49ResponseJSON(res,'Cache de período');
+                            if(bundle?.status!=='success'||!bundle.data||String(usuarioLogado?.TCLIENTE_ID)!==clienteId||String(periodoAtivoObj?.TPERIODO_ID)===id)continue;
+                            const latest=await rfCacheGet(key);
+                            if(!latest || latest.savedAt<=started)await rfCacheSet(key,bundle.data);
+                        }catch(e){console.debug('Cache de período indisponível:',id);}
+                    }
+                };
+                await Promise.all([worker(),worker()]);
+            })().finally(()=>{rfPrecarregarPeriodosPromise=null;});
+        }
+
         async function rfSalvarBundleAtualNoCache() {
             if (!usuarioLogado || !periodoAtivoObj) return false;
             return rfCacheSet(
@@ -4232,7 +4276,7 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
             }
 
             if (typeof rfAplicarPeriodosNaTela === 'function') {
-                rfAplicarPeriodosNaTela(periodosRec.data, '');
+                rfAplicarPeriodosNaTela(periodosRec.data, localStorage.getItem('auvriun-periodo-selecionado') || '');
             } else {
                 listaPeriodos = periodosRec.data;
             }
@@ -4276,6 +4320,13 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
                         ? clientes.find(c => String(c.TCLIENTE_ID) === clienteId)
                         : null;
                     if (cli) {
+                        if (String(cli.TCLIENTE_ATIVO || 'SIM').trim().toUpperCase()==='NAO') {
+                            await rfCacheSet('auvriun-demo-client', null);
+                            localStorage.removeItem('usuarioLogadoRF');
+                            location.reload();
+                            return false;
+                        }
+                        if (String(usuarioLogado?.RF_DEMO_PUBLICO || '').toUpperCase()==='SIM') rfCacheSet('auvriun-demo-client', cli).catch(()=>{});
                         empresaLogadaNome = cli.TCLIENTE_NOME || cli.TCLIENTE_ID || clienteId;
                         empresaLogadaCnpj = cli.TCLIENTE_CNPJ || '---';
                         rfCacheSet(rfCacheChave('empresa', clienteId), {
@@ -4337,6 +4388,7 @@ body.light-mode .rf-inline-table .rf-grid-head-filterbtn.rf-active{
                     if (secResultados && !secResultados.classList.contains('hidden')) {
                         await gerarAnalisesEResultados();
                     }
+                    rfPrecarregarPeriodos();
                     return true;
                 } catch (e) {
                     console.warn('Atualização em segundo plano indisponível:', e);
@@ -6183,7 +6235,7 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', async () => {
                 try {
-                    const reg = await navigator.serviceWorker.register('./sw.js?v=5.2.43-auv2', { scope: './' });
+                    const reg = await navigator.serviceWorker.register('./sw.js?v=5.2.43-auv3', { scope: './' });
                     await reg.update();
                     console.info('Service Worker AUVRIUN ativo:', reg.scope);
                 } catch (err) {
@@ -6198,7 +6250,6 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
         window.matchMedia('(display-mode: standalone)').addEventListener?.('change', rfAtualizarBotaoInstalacao);
 
         async function entrarDemonstracao() {
-            if (!auvriunAPIReady) return alert('Conexão AUVRIUN ainda não validada. Atualize a página.');
             const btn = document.getElementById('btn-demo');
 
             try {
@@ -6208,17 +6259,23 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
                 }
                 setSyncStatus(true);
 
-                const resCli = await fetch(`${API_URL}?action=TCLIENTE`, { cache: 'no-store' });
-                const clientes = await v49ResponseJSON(resCli, "TCLIENTE");
-                const normalizar = (valor) => String(valor || '')
-                    .normalize('NFD')
-                    .replace(/[\u0300-\u036f]/g, '')
-                    .trim()
-                    .toUpperCase();
-
-                const demo = clientes.find(c =>
-                    normalizar(c.TCLIENTE_NOME) === 'DEMONSTRACAO'
-                );
+                // O último cliente verificado e o bundle local permitem reabrir sem esperar a rede.
+                const demoRec = await rfCacheGet('auvriun-demo-client');
+                let demo = demoRec?.data || null;
+                if (demo) {
+                    const cachedPeriods = await rfCacheGet(rfCacheChave('periodos', demo.TCLIENTE_ID));
+                    const preferred = localStorage.getItem('auvriun-periodo-selecionado');
+                    const periods = Array.isArray(cachedPeriods?.data) ? cachedPeriods.data : [];
+                    const p = periods.find(x=>String(x.TPERIODO_ID)===preferred) || periods.find(x=>String(x.TPERIODO_ATUAL).toUpperCase()==='SIM') || periods[0];
+                    if (!p || !(await rfCacheGet(rfCacheChave('bundle', demo.TCLIENTE_ID, p.TPERIODO_ID)))?.data) demo = null;
+                }
+                if (!demo) {
+                    if (!auvriunAPIReady && !(await auvriunValidarAPI())) throw new Error('Não foi possível conectar. Tente novamente.');
+                    const resCli = await fetch(`${API_URL}?action=TCLIENTE`, { cache: 'no-store' });
+                    const clientes = await v49ResponseJSON(resCli, "TCLIENTE");
+                    demo = clientes.find(c => String(c.TCLIENTE_NOME || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase() === 'DEMONSTRACAO');
+                    if (demo && String(demo.TCLIENTE_ATIVO || 'SIM').toUpperCase() !== 'NAO') await rfCacheSet('auvriun-demo-client', demo);
+                }
 
                 if (!demo) {
                     throw new Error('O cliente Demonstração não foi encontrado.');
@@ -6355,7 +6412,9 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
         }
 
         async function iniciarSessao() {
-            if (!(await validarSessaoPersistente(false))) return;
+            const demoPersistido = String(usuarioLogado?.RF_DEMO_PUBLICO || '').toUpperCase()==='SIM';
+            // Uma sessão pública já validada pode abrir pelo cache antes da validação de rede.
+            if (!demoPersistido && !(await validarSessaoPersistente(false))) return;
 
             document.body.classList.remove('rf-app-ready');
             rfAtualizarMensagemCarregamento('Preparando o ambiente...');
@@ -6432,12 +6491,23 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
                     document.getElementById('main-content').classList.remove('hidden');
                     requestAnimationFrame(() => document.body.classList.add('rf-app-ready'));
                     // Não aguarda: atualização ocorre atrás da tela já carregada.
-                    rfSincronizarCacheEmSegundoPlano(cacheInicial.periodoId);
+                    (async () => {
+                        if (!(await validarSessaoPersistente(true))) return;
+                        await rfSincronizarCacheEmSegundoPlano(cacheInicial.periodoId);
+                    })();
                     return;
                 }
             }
 
             // Primeiro acesso neste dispositivo (ou administrador): carregamento normal pela API.
+            if (demoPersistido && !auvriunAPIReady && !(await auvriunValidarAPI())) {
+                alert('Não foi possível carregar os dados. Tente novamente quando houver conexão.');
+                document.documentElement.classList.remove('rf-has-session');
+                document.body.classList.remove('rf-authenticated');
+                localStorage.removeItem('usuarioLogadoRF');
+                location.reload();
+                return;
+            }
             if (!isAdm) {
                 rfAtualizarMensagemCarregamento('Identificando sua empresa...');
                 await buscarNomeEmpresa();
@@ -6458,6 +6528,7 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
 
             document.getElementById('main-content').classList.remove('hidden');
             requestAnimationFrame(() => document.body.classList.add('rf-app-ready'));
+            rfPrecarregarPeriodos();
         }
 
         function rfAplicarPadroesNaTela() {
@@ -6519,6 +6590,7 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
 
             periodoAtivoObj = atual;
             if (select && atual) select.value = atual.TPERIODO_ID;
+            if (atual) localStorage.setItem('auvriun-periodo-selecionado', String(atual.TPERIODO_ID));
             rfV5211AtualizarSelectComparativo();
             atualizarTagsPeriodoHeader();
             preencherFormularioConfigPeriodo();
@@ -6833,6 +6905,7 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
 
             periodoAtivoObj = listaPeriodos.find(p => String(p.TPERIODO_ID) === String(id));
             if(!periodoAtivoObj) return;
+            localStorage.setItem('auvriun-periodo-selecionado', String(id));
             rfFinalizacaoAtual = rfFinalizacaoPadrao();
             rfAtualizarControlesFinalizacao();
 
@@ -9234,6 +9307,48 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
             return String(pObj && pObj.TPERIODO_DESCONSIDERAR_DEPRECIACAO || 'NAO').trim().toUpperCase() === 'SIM';
         }
 
+        // Uma única regra de custo-hora para a tabela atual, a evolução e o PDF.
+        function rfCalcularCustoHoraCentro(c, periodo) {
+            const num=v=>parseFloat(v)||0;
+            const fx=num(c.TECENTRO_CUSTO_CUSTO_FIXO_DIRETO || c.TCENTRO_CUSTO_CUSTO_FIXO_DIRETO);
+            const dep=v51IgnorarDepreciacao(periodo)?0:num(c.TCENTRO_CUSTO_CUSTO_MENSAL);
+            const func=num(c.TCENTRO_CUSTO_CUSTO_FUNCIONARIO), plc=num(c.TCENTRO_CUSTO_CUSTO_PLANO_CONTAS);
+            const prd=v51IgnorarDepreciacao(periodo)?0:num(c.TCENTRO_CUSTO_PREDIO), ind=num(c.TCENTRO_CUSTO_INDIRETOS);
+            const hrsBrutas=num(c.TCENTRO_CUSTO_HORAS)||num(c.TCENTRO_CUSTO_HORAS_FINAIS || c.HORAS_FINAIS)||176;
+            const prodPct=num(c.TCENTRO_CUSTO_PRODUTIVIDADE)||100;
+            const cProprio=fx+dep+func+plc+prd, total=cProprio+ind, horas=hrsBrutas*prodPct/100;
+            return {id:String(c.TCENTRO_CUSTO_ID||''),nome:c.TCENTRO_CUSTO_NOME,rateio:c.TCENTRO_CUSTO_TIPO_RATEIO_HORAS||'-',cProprio,ind,total,hrsBrutas,prodPct,horas,custoHora:horas>0?total/horas:0};
+        }
+        function rfMontarEvolucaoCustoHora(periodos, periodoAtivo, ccAtual, ccHistorico) {
+            const ativoId=String(periodoAtivo.TPERIODO_ID);
+            const cols=(Array.isArray(periodos)?periodos:[]).slice();
+            if(!cols.some(p=>String(p.TPERIODO_ID)===ativoId))cols.push(periodoAtivo);
+            cols.sort((a,b)=>(rfV5210PeriodoOrdem(a)??Number.MAX_SAFE_INTEGER)-(rfV5210PeriodoOrdem(b)??Number.MAX_SAFE_INTEGER));
+            const colunas=cols.map(p=>({id:String(p.TPERIODO_ID),nome:formatarNomePeriodoLimpo(p),atual:String(p.TPERIODO_ID)===ativoId}));
+            const porId=new Map();
+            // Clonar período mantém TCENTRO_CUSTO_ID. Não compara setores diferentes com nomes iguais.
+            cols.forEach(p=>{
+                const id=String(p.TPERIODO_ID), atual=id===ativoId;
+                const source=atual?ccAtual:(Array.isArray(ccHistorico)?ccHistorico.filter(c=>String(c.TPERIODO_ID)===id):[]);
+                source.filter(c=>String(c.TCENTRO_CUSTO_TIPO||'').trim().toUpperCase()==='PRODUTIVO DIRETO').forEach(c=>{
+                    const val=rfCalcularCustoHoraCentro(c,atual?periodoAtivo:p), key=val.id;
+                    if(!key)return;
+                    if(!porId.has(key))porId.set(key,{id:key,nome:val.nome,valores:{}});
+                    const linha=porId.get(key);
+                    linha.valores[id]=val.custoHora;
+                    if(atual)linha.nome=val.nome;
+                });
+            });
+            return {colunas,linhas:[...porId.values()].sort((a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR')),incompleto:colunas.length>1&&!Array.isArray(ccHistorico),simulado:!!rfEstudoAtivo};
+        }
+        function rfRenderEvolucaoCustoHora(evo) {
+            const head=document.getElementById('rf-custo-hora-evolucao-head'),body=document.getElementById('rf-custo-hora-evolucao-body'),note=document.getElementById('rf-custo-hora-evolucao-nota');
+            if(!head||!body)return;
+            head.innerHTML='<tr><th class="p-3">Centro de Custo</th>'+evo.colunas.map(c=>`<th class="p-3 text-right ${c.atual?'rf-custo-evol-current':''}">${rfHtmlEscape(c.nome)}${c.atual&&evo.simulado?' (simulado)':''}</th>`).join('')+'</tr>';
+            body.innerHTML=evo.linhas.length?evo.linhas.map(l=>`<tr><td class="p-3 text-white font-bold">${rfHtmlEscape(l.nome)}</td>`+evo.colunas.map(c=>{const v=l.valores[c.id];return `<td class="p-3 text-right tabular-nums ${c.atual?'rf-custo-evol-current':''}">${v==null?'—':formatarMoedaBR(v)}</td>`;}).join('')+'</tr>').join(''):`<tr><td colspan="${evo.colunas.length+1}" class="p-4 text-center">Nenhum centro produtivo direto.</td></tr>`;
+            if(note){note.classList.toggle('hidden',!evo.incompleto&&!evo.simulado);note.textContent=evo.incompleto?'Histórico ainda indisponível. Os demais períodos serão preenchidos após a atualização.':evo.simulado?'Somente o período selecionado reflete a simulação.':'';}
+        }
+
         let rfResultadosPromise = null;
 
         async function gerarAnalisesEResultados() {
@@ -9713,6 +9828,7 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
 
         async function gerarAnalisesEResultadosCore() {
             if (!periodoAtivoObj) return;
+            const rfAnaliseCtx = String(usuarioLogado?.TCLIENTE_ID||'')+'::'+String(periodoAtivoObj.TPERIODO_ID);
 
             const periodoCompareId = ""; // V5.2.16: comparativo manual removido; histórico é automático.
             const periodDisplay = document.getElementById('dre-period-display');
@@ -9799,7 +9915,7 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
             // e NÃO segura a abertura esperando as planilhas completas. Depois da revalidação, o histórico é atualizado pela API.
             const periodosAnteriores = rfV5210PeriodosAnteriores();
             let historicoDRE = [];
-            if (periodosAnteriores.length) {
+            if (periodosAnteriores.length || listaPeriodos.length>1) {
                 try {
                     let podeMontarHistorico = true;
 
@@ -9845,7 +9961,18 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
                 } catch (e) {
                     console.error('Erro ao montar histórico automático:', e);
                     historicoDRE = [];
+                    const local = await rfCacheGet(rfCacheChave('historico', usuarioLogado?.TCLIENTE_ID));
+                    if(Array.isArray(local?.data?.cc)) {
+                        todosCCEmpresa=local.data.cc;
+                        if(Array.isArray(local.data.plano)&&Array.isArray(local.data.func)) {
+                            historicoDRE=periodosAnteriores.map(p=>({periodo:p,dre:calcPeriodoDRE(p,todosCCEmpresa.filter(x=>String(x.TPERIODO_ID)===String(p.TPERIODO_ID)),local.data.plano.filter(x=>String(x.TPERIODO_ID)===String(p.TPERIODO_ID)),local.data.func.filter(x=>String(x.TPERIODO_ID)===String(p.TPERIODO_ID)))}));
+                        }
+                    }
                 }
+            }
+            if(rfAnaliseCtx!==String(usuarioLogado?.TCLIENTE_ID||'')+'::'+String(periodoAtivoObj?.TPERIODO_ID||'')) {
+                setTimeout(()=>gerarAnalisesEResultados(),0);
+                return;
             }
 
             const containerDRE = document.getElementById('container-dre-rows');
@@ -9968,25 +10095,7 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
             if(tbodyCustoHora) {
                 tbodyCustoHora.innerHTML = '';
                 listaCC.filter(c => String(c.TCENTRO_CUSTO_TIPO).toUpperCase() === 'PRODUTIVO DIRETO').forEach(c => {
-                    const fx = parseFloat(c.TECENTRO_CUSTO_CUSTO_FIXO_DIRETO || c.TCENTRO_CUSTO_CUSTO_FIXO_DIRETO) || 0;
-                    const dep = v51IgnorarDepreciacao(periodoAtivoObj) ? 0 : (parseFloat(c.TCENTRO_CUSTO_CUSTO_MENSAL) || 0);
-                    const func = parseFloat(c.TCENTRO_CUSTO_CUSTO_FUNCIONARIO) || 0;
-                    const plc = parseFloat(c.TCENTRO_CUSTO_CUSTO_PLANO_CONTAS) || 0;
-                    const prd = v51IgnorarDepreciacao(periodoAtivoObj) ? 0 : (parseFloat(c.TCENTRO_CUSTO_PREDIO) || 0);
-                    const ind = parseFloat(c.TCENTRO_CUSTO_INDIRETOS) || 0;
-                    
-                    let hrsBrutas = parseFloat(c.TCENTRO_CUSTO_HORAS) || 0;
-                    if (hrsBrutas === 0 && (c.TCENTRO_CUSTO_HORAS_FINAIS || c.HORAS_FINAIS)) {
-                        hrsBrutas = parseFloat(c.TCENTRO_CUSTO_HORAS_FINAIS || c.HORAS_FINAIS) || 0;
-                    }
-                    if (hrsBrutas === 0) hrsBrutas = 176;
-
-                    const prodPct = parseFloat(c.TCENTRO_CUSTO_PRODUTIVIDADE) || 100;
-
-                    const cProprio = fx + dep + func + plc + prd;
-                    const cTotal = cProprio + ind;
-                    const hrsEfetivas = hrsBrutas * (prodPct / 100);
-                    const cHora = hrsEfetivas > 0 ? (cTotal / hrsEfetivas) : 0;
+                    const {cProprio,ind,total:cTotal,hrsBrutas,prodPct,horas:hrsEfetivas,custoHora:cHora}=rfCalcularCustoHoraCentro(c,periodoAtivoObj);
 
                     tbodyCustoHora.innerHTML += `
                         <tr onclick="abrirDrilldownCustoHora('${c.TCENTRO_CUSTO_ID}', '${c.TCENTRO_CUSTO_NOME}')" class="hover:bg-brand-primary/10 cursor-pointer transition">
@@ -10004,6 +10113,9 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
                     `;
                 });
             }
+
+            const evolucaoCustoHora=rfMontarEvolucaoCustoHora(listaPeriodos,periodoAtivoObj,listaCC,todosCCEmpresa);
+            rfRenderEvolucaoCustoHora(evolucaoCustoHora);
 
             let rankingGeralCCs = [];
             const faturamentoAtualRanking = Number(dreAtiva.fatBruto || 0);
@@ -10052,18 +10164,8 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
                 historico: historicoDRE.map(x => ({ periodo:formatarNomePeriodoLimpo(x.periodo), dre:x.dre })),
                 diagnostico: window.rfV5213DiagnosticoAtual || null,
                 kpis: { investimentoTotal, pontoEquilibrio, pontoEquilibrioEconomico, pctDespesaFixaTotal, rentabilidadeAtualPct, paybackMeses },
-                custoHora: listaCC.filter(c => String(c.TCENTRO_CUSTO_TIPO).toUpperCase() === 'PRODUTIVO DIRETO').map(c => {
-                    const fx = parseFloat(c.TECENTRO_CUSTO_CUSTO_FIXO_DIRETO || c.TCENTRO_CUSTO_CUSTO_FIXO_DIRETO) || 0;
-                    const dep = v51IgnorarDepreciacao(periodoAtivoObj) ? 0 : (parseFloat(c.TCENTRO_CUSTO_CUSTO_MENSAL) || 0);
-                    const func = parseFloat(c.TCENTRO_CUSTO_CUSTO_FUNCIONARIO) || 0;
-                    const plc = parseFloat(c.TCENTRO_CUSTO_CUSTO_PLANO_CONTAS) || 0;
-                    const prd = v51IgnorarDepreciacao(periodoAtivoObj) ? 0 : (parseFloat(c.TCENTRO_CUSTO_PREDIO) || 0);
-                    const ind = parseFloat(c.TCENTRO_CUSTO_INDIRETOS) || 0;
-                    let hb = parseFloat(c.TCENTRO_CUSTO_HORAS) || parseFloat(c.TCENTRO_CUSTO_HORAS_FINAIS || c.HORAS_FINAIS) || 176;
-                    const prod = parseFloat(c.TCENTRO_CUSTO_PRODUTIVIDADE) || 100;
-                    const he = hb * (prod/100); const total = fx+dep+func+plc+prd+ind;
-                    return { nome:c.TCENTRO_CUSTO_NOME, rateio:c.TCENTRO_CUSTO_TIPO_RATEIO_HORAS || '-', horas:he, total, custoHora:he>0?total/he:0 };
-                }),
+                custoHora: listaCC.filter(c => String(c.TCENTRO_CUSTO_TIPO).toUpperCase() === 'PRODUTIVO DIRETO').map(c=>rfCalcularCustoHoraCentro(c,periodoAtivoObj)),
+                evolucaoCustoHora,
                 ranking: rankingGeralCCs.map((x,i)=>({ pos:i+1, nome:x.nome, tipo:x.tipo, custo:x.custo })),
                 folhas: window.rfFolhasAnaliseAtual || null,
                 estudoCaso: rfEstudoAtivo ? { ativo:true, alteracoes:rfEstudoResumoAlteracoes() } : null
@@ -10463,7 +10565,7 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
         async function v50LogoDataURL() {
             try {
                 const img = document.getElementById('app-logo-header');
-                const src = new URL('../APLICACAO%20FUNDO%20CLARO.png', location.href).href;
+                const src = new URL('../APLICACAO%20FUNDO%20ESCURO.png', location.href).href;
                 const resp = await fetch(src, { cache: 'force-cache' });
                 const blob = await resp.blob();
                 return await new Promise((resolve, reject) => {
@@ -10655,6 +10757,30 @@ COMISSAO DE VENDEDORES;NÃO RATEAR - DESPESA VARIÁVEL (DEDUÇÃO DA VENDA);1500
                     theme:'striped',styles:{fontSize:6.5,cellPadding:1.6,overflow:'linebreak',valign:'middle'},headStyles:{fillColor:dark,textColor:[255,255,255]},
                     columnStyles:{0:{cellWidth:62},1:{cellWidth:29},2:{cellWidth:29,halign:'right'},3:{cellWidth:34,halign:'right',overflow:'visible'},4:{cellWidth:28,halign:'right',fontStyle:'bold',textColor:green,overflow:'visible'}}
                 }); y=doc.lastAutoTable.finalY+7;
+
+                // Evolução em blocos de períodos para preservar legibilidade no A4.
+                const evCH=r.evolucaoCustoHora;
+                if(evCH && Array.isArray(evCH.colunas)) {
+                    const cols=evCH.colunas;
+                    const porBloco=5;
+                    for(let ini=0;ini<Math.max(1,cols.length);ini+=porBloco) {
+                        const bloco=cols.slice(ini,ini+porBloco);
+                        y=section('EVOLUÇÃO DO CUSTO-HORA POR CENTRO DE CUSTO (R$/h)'+(cols.length>porBloco?` ${Math.floor(ini/porBloco)+1}/${Math.ceil(cols.length/porBloco)}`:''),y,35);
+                        if(ini===0 && (evCH.incompleto||evCH.simulado)){
+                            doc.setFont('helvetica','normal');doc.setTextColor(...gray);doc.setFontSize(7);
+                            doc.text(evCH.incompleto?'Histórico indisponível para os demais períodos.': 'Somente o período selecionado reflete a simulação.',mx,y);y+=5;
+                        }
+                        const nomeW=57, colW=(cw-nomeW)/Math.max(1,bloco.length);
+                        const estilos={0:{cellWidth:nomeW,fontStyle:'bold'}};
+                        bloco.forEach((c,i)=>{estilos[i+1]={cellWidth:colW,halign:'right',fontStyle:c.atual?'bold':'normal'};});
+                        doc.autoTable({startY:y,margin:{top:31,left:mx,right:mx,bottom:18},rowPageBreak:'avoid',showHead:'everyPage',
+                            head:[['Centro de Custo',...bloco.map(c=>c.nome+(c.atual?(evCH.simulado?' (Simulado)':' (Atual)'):''))]],
+                            body:evCH.linhas.length?evCH.linhas.map(l=>[l.nome,...bloco.map(c=>l.valores[c.id]==null?'—':money(l.valores[c.id]))]):[['Nenhum centro produtivo direto.',...bloco.map(()=> '—')]],
+                            theme:'grid',styles:{fontSize:6.4,cellPadding:1.7,overflow:'linebreak',valign:'middle'},headStyles:{fillColor:dark,textColor:[255,255,255]},columnStyles:estilos,
+                            didParseCell:d=>{if(d.column.index>0&&bloco[d.column.index-1]?.atual){if(d.section==='head'){d.cell.styles.fillColor=blue;}else{d.cell.styles.fillColor=[232,241,255];d.cell.styles.textColor=blue;}}}
+                        }); y=doc.lastAutoTable.finalY+7;
+                    }
+                }
 
                 y=section('RANKING GERAL DE IMPACTO DOS SETORES',y,72);
                 const faturamentoRanking=Number(r.dreAtiva.fatBruto||0);
