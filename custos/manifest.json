@@ -1,0 +1,19 @@
+{
+  "id": "/custos/",
+  "name": "AUVRIUN | Gestão de Custos",
+  "short_name": "AUVRIUN Custos",
+  "description": "Gestão de Custos e Precificação Industrial",
+  "start_url": "/custos/",
+  "scope": "/custos/",
+  "display": "standalone",
+  "background_color": "#080e1d",
+  "theme_color": "#080e1d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
