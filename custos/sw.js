@@ -1,4 +1,4 @@
-const CACHE='auvriun-custos-v5.2.43-auv1';
+const CACHE='auvriun-custos-v5.2.43-auv2';
 const APP_SHELL=['./','./api-config.js','./manifest.json','./icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP_SHELL)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('auvriun-custos-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
